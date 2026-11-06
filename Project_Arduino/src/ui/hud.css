@@ -1,0 +1,366 @@
+
+#game-hud {
+    --oscuro: #292b26;
+    --panel: #34362f;
+    --oliva: #85866a;
+    --crema: #e1dac9;
+    --gris: #a7a69b;
+    --naranja: #c77d45;
+
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    color: var(--crema);
+    font-family: Arial, sans-serif;
+    pointer-events: none;
+    user-select: none;
+}
+
+#game-hud * {
+    box-sizing: border-box;
+}
+
+.hud-superior {
+    position: absolute;
+    top: 20px;
+    left: 22px;
+    right: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.hud-caja {
+    background: rgba(41, 43, 38, 0.92);
+    border: 1px solid #55564b;
+    padding: 13px 16px;
+    border-radius: 5px;
+}
+
+.hud-titulo,
+.control-titulo {
+    display: block;
+    color: var(--gris);
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1.4px;
+}
+
+.vida-caja {
+    width: 205px;
+}
+
+.vida-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 9px;
+}
+
+.vida-info strong {
+    font-size: 15px;
+    color: var(--crema);
+}
+
+.vida-info span {
+    color: var(--gris);
+    font-size: 9px;
+}
+
+.vida-fondo {
+    height: 7px;
+    margin-top: 9px;
+    background: #515249;
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+#vida-progreso {
+    width: 100%;
+    height: 100%;
+    background: var(--oliva);
+    transition: width 0.2s;
+}
+
+.velocidad-caja {
+    min-width: 155px;
+    text-align: center;
+}
+
+.velocidad-info {
+    display: flex;
+    justify-content: center;
+    align-items: baseline;
+    gap: 7px;
+    margin-top: 2px;
+}
+
+#velocidad {
+    font-size: 45px;
+    font-weight: bold;
+    letter-spacing: -2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.velocidad-info span {
+    color: var(--gris);
+    font-size: 11px;
+}
+
+.marcha-info {
+    margin-top: 2px;
+    color: var(--gris);
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.marcha-info strong {
+    color: var(--naranja);
+    margin-left: 5px;
+    font-size: 12px;
+}
+
+.arma-caja {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 145px;
+}
+
+.arma-punto {
+    width: 9px;
+    height: 9px;
+    background: var(--oliva);
+    border-radius: 50%;
+}
+
+.arma-caja strong {
+    display: block;
+    margin-top: 6px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.hud-inferior {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 22px;
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+}
+
+.zona-volante,
+.zona-pedales {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+.control-titulo {
+    color: var(--crema);
+}
+
+#volante-virtual {
+    width: 145px;
+    height: 145px;
+    display: grid;
+    place-items: center;
+    background: rgba(41, 43, 38, 0.82);
+    border: 1px solid #66675a;
+    border-radius: 50%;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: grab;
+}
+
+.volante-aro {
+    position: relative;
+    width: 112px;
+    height: 112px;
+    border: 9px solid #aaa99d;
+    border-radius: 50%;
+    transition: transform 0.08s;
+}
+
+.radio {
+    position: absolute;
+    width: 7px;
+    height: 34px;
+    background: #aaa99d;
+    border-radius: 3px;
+    top: 50%;
+    left: 50%;
+    transform-origin: center top;
+}
+
+.radio-1 {
+    transform: translateX(-50%);
+}
+
+.radio-2 {
+    transform: translateX(-50%) rotate(120deg);
+}
+
+.radio-3 {
+    transform: translateX(-50%) rotate(240deg);
+}
+
+.volante-centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 26px;
+    height: 26px;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: #77785f;
+    border: 3px solid #aaa99d;
+}
+
+.pedales {
+    display: flex;
+    gap: 9px;
+}
+
+.pedal {
+    width: 75px;
+    height: 95px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 9px;
+    border-radius: 5px;
+    color: var(--crema);
+    background: rgba(41, 43, 38, 0.94);
+    border: 1px solid #66675a;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    pointer-events: auto;
+    touch-action: none;
+    cursor: pointer;
+    transition: background 0.12s;
+}
+
+.pedal span {
+    font-size: 23px;
+    color: var(--gris);
+}
+
+.pedal.acelerador.activo {
+    background: #686b4d;
+    border-color: #999b72;
+}
+
+.pedal.freno.activo {
+    background: #945a3c;
+    border-color: var(--naranja);
+}
+
+#drift-indicator,
+#indicador-reversa {
+    position: absolute;
+    top: 125px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 8px 13px;
+    background: var(--oscuro);
+    border: 1px solid var(--oliva);
+    color: var(--crema);
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 1.5px;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+#indicador-reversa {
+    top: 165px;
+    border-color: var(--naranja);
+    color: #e2a477;
+}
+
+#drift-indicator.activo,
+#indicador-reversa.activo {
+    opacity: 1;
+}
+
+@media(max-width: 600px) {
+    .hud-superior {
+        top: 10px;
+        left: 8px;
+        right: 8px;
+        gap: 5px;
+    }
+
+    .hud-caja {
+        padding: 9px;
+    }
+
+    .vida-caja {
+        width: 110px;
+    }
+
+    .hud-titulo {
+        font-size: 7px;
+    }
+
+    .velocidad-caja {
+        min-width: 95px;
+    }
+
+    #velocidad {
+        font-size: 31px;
+    }
+
+    .arma-caja {
+        min-width: 95px;
+        gap: 6px;
+    }
+
+    .arma-caja strong {
+        font-size: 9px;
+    }
+
+    .hud-inferior {
+        bottom: 12px;
+        padding: 0 12px;
+    }
+
+    #volante-virtual {
+        width: 108px;
+        height: 108px;
+    }
+
+    .volante-aro {
+        width: 84px;
+        height: 84px;
+        border-width: 7px;
+    }
+
+    .radio {
+        height: 26px;
+        width: 6px;
+    }
+
+    .volante-centro {
+        width: 21px;
+        height: 21px;
+    }
+
+    .pedales {
+        gap: 6px;
+    }
+
+    .pedal {
+        width: 55px;
+        height: 76px;
+        font-size: 8px;
+    }
+}
