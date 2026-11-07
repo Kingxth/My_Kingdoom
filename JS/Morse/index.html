@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Morse</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="fondo-hojas"></div>
+
+    <div class="cuaderno-campo">
+        <div id="menu-inicio" class="pantalla-hoja">
+            <h2>MORSE CODE :D </h2>
+            <p> Elige un modo </p>
+            <div class="opciones-naturaleza">
+                <button id="btn-practicar"> Morse -> Normal </button>
+                <button id="btn-escritura"> Normal - Morse </button>
+            </div>
+        </div>
+
+        <div id="modulo-app" class="pantalla-app oculto">
+            <div class="barra-hoja">
+                <button id="btn-volver" class="btn-regresar">↩ Volver</button>
+                <div id="titulo-modo" class="indicador-natural"> </div>
+            </div>
+            
+            <div class="rejilla-cuaderno">
+                <div class="columna-cuaderno">
+                    <div class="modulo-papel" id="bloque-entrada-dinamico">
+                        </div>
+                </div>
+
+                <div class="columna-cuaderno">
+                    <div class="modulo-papel">
+                        <label>Texto normal</label>
+                        <div id="pantalla-salida" class="pantalla-tinta"></div>
+                        <button id="btn-espacio-palabra" class="btn-hoja-accion" style="margin-top: 10px; display: none;">[ Espacio ]</button>
+                    </div>
+
+                    <div class="modulo-papel">
+                        <label>Guia de morse </label>
+                        <div id="diccionario" class="cuadrula-botanica"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="code.js"></script>
+</body>
+</html>
