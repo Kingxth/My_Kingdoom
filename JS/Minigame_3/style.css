@@ -1,0 +1,20 @@
+body {
+    margin: 0;
+    overflow: hidden;
+    background-color: #050505;
+    font-family: 'Courier New', Courier, monospace;
+}
+
+#ui-container {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    color: #00ff66;
+    text-shadow: 0 0 5px #00ff66;
+    pointer-events: none; 
+    z-index: 10;
+}
+
+h1 { margin: 0; font-size: 24px; }
+p { margin: 5px 0; font-size: 14px; color: #888; }
+#score-board { font-size: 18px; font-weight: bold; margin-top: 10px; }
