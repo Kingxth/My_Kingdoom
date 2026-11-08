@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> ReproductorKingzt </title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="cyber-grid"></div>
+
+    <div class="terminal-container">
+        <main class="main-decoder">
+            <header class="terminal-header">
+                <div class="matrix-text">
+                    <h1 id="track-title"> Reproductor de musica </h1>
+                    <p id="track-artist">> System : Web - </p>
+                </div>
+                <div class="status-node">
+                    <span class="ping-dot"></span>
+                    <span class="mono-code">Active</span>
+                </div>
+            </header>
+
+            <div class="canvas-panel">
+                <canvas id="visualizer"></canvas>
+                <div class="scanline"></div>
+            </div>
+
+            <div class="control-deck">
+                <div class="timeline-row">
+                    <span id="time-current" class="hex-time">0x0000</span>
+                    <div class="range-wrapper">
+                        <input type="range" id="progress-bar" min="0" max="100" value="0">
+                    </div>
+                    <span id="time-total" class="hex-time">ss :D</span>
+                </div>
+                
+
+                <footer class="deck-actions">
+                    <div class="gain-control">
+                        <span class="terminal-label">Volumen:</span>
+                        <input type="range" id="volume-slider" min="0" max="1" step="0.01" value="0.7">
+                    </div>
+
+                    <div class="trigger-buttons">
+                        <button id="btn-prev" class="cyber-btn">⚬ PREV</button>
+                        <button id="btn-play" class="cyber-btn btn-trigger-active">⚬ Play </button>
+                        <button id="btn-next" class="cyber-btn">⚬ NEXT</button>
+                    </div>
+
+                    <div class="frequency-spec">
+                        <span class="terminal-label">FFT_WINDOW: <span id="fft-value" class="neon-green">256</span></span>
+                    </div>
+                </footer>
+            </div>
+        </main>
+
+        <aside class="sidebar-matrix">
+            <div class="sidebar-section">
+                <h3>[ Tienes un archivo mp3? ]</h3>
+                <label for="file-uploader" class="drop-zone" id="drop-area">
+                    <span class="upload-icon"> </span>
+                    <span class="upload-text"> MP3 FiLe</span>
+                    <input type="file" id="file-uploader" accept="audio/mp3" multiple style="display: none;">
+                </label>
+            </div>
+            
+            <div class="sidebar-section">
+                    <h3>[ Tienesun link mp3 ? ]</h3>
+                    <input type="text" id="stream-url" placeholder=" Pega el link mp3 " class="form-group input">
+                    <button id="btn-stream" class="cyber-btn" style="width:100%; margin-top:8px;"> reproducir</button>
+            </div>
+
+            <div class="sidebar-section list-section">
+                <h3>[ Registro ]</h3>
+                <ul id="playlist-nodes">
+                    </ul>
+            </div>
+        </aside>
+    </div>
+
+    <audio id="audio-element" crossorigin="anonymous"></audio>
+
+    <script src="app.js"></script>
+</body>
+</html>
