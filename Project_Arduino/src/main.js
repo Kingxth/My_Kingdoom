@@ -11,6 +11,7 @@ import { Menu } from './ui/Menu.js';
 import { Weapon } from './game/Weapon.js';
 import { GameManager } from './game/GameManager.js';
 import { EnemyManager } from './enemies/EnemyManager.js';
+import { arduino } from './controls/arduinoInstance.js';
 
 // Escena & camara
 const scene = new THREE.Scene();
@@ -61,7 +62,7 @@ const carro = vehiculo.crear();
 
 carro.ruedas = vehiculo.ruedas;
 
-// Controles 
+// Controles
 const fisica = new Physics();
 const camara = new Camera(camera);
 const teclado = new Keyboard();
@@ -69,7 +70,10 @@ const teclado = new Keyboard();
 const hud = new HUD(document.querySelector('#app'));
 const menu = new Menu();
 
-// FIGHHHHHHHHT
+// Marcha anterior del Arduino
+let ultimaMarchaArduino = null;
+
+// FIGHT
 const arma = new Weapon(scene);
 const enemigos = new EnemyManager(scene);
 const partida = new GameManager();
@@ -93,28 +97,66 @@ function animar() {
     const teclas = teclado.actualizar();
     const botones = hud.obtenerControles();
 
+    // Controles Arduino
+    const controlesArduino = arduino.state.connected
+        ? arduino.obtenerControles(delta)
+        : {
+            acelerador: 0,
+            freno: 0,
+            reversa: 0,
+            volante: 0,
+            derrape: 0
+        };
+
+    // Combinar todas las fuentes de entrada
     const controles = {
-        acelerador: Math.max(teclas.acelerador || 0, botones.acelerador || 0),
-        freno: Math.max(teclas.freno || 0, botones.freno || 0),
-        reversa: teclas.reversa || 0,
+        acelerador: Math.max(
+            teclas.acelerador || 0,
+            botones.acelerador || 0,
+            controlesArduino.acelerador
+        ),
+
+        freno: Math.max(
+            teclas.freno || 0,
+            botones.freno || 0,
+            controlesArduino.freno
+        ),
+
+        reversa: teclas.reversa || controlesArduino.reversa,
 
         volante: THREE.MathUtils.clamp(
-            (teclas.volante || 0) + (botones.volante || 0),
+            (teclas.volante || 0) +
+            (botones.volante || 0) +
+            controlesArduino.volante,
             -1,
             1
         ),
 
-        derrape: teclas.derrape || false
+        derrape:
+            teclas.derrape ||
+            controlesArduino.derrape
     };
 
-    // Cambiar marcha
+    // Cambiar marcha desde teclado
     const marcha = teclado.obtenerMarcha();
 
     if (marcha !== null) {
         fisica.cambiarMarcha(marcha);
     }
 
-    // Cambiar el pov
+    // Cambiar marcha desde Arduino
+    if (arduino.state.connected) {
+        const marchaArduino = arduino.obtenerMarcha();
+
+        if (marchaArduino !== ultimaMarchaArduino) {
+            fisica.cambiarMarcha(marchaArduino);
+            ultimaMarchaArduino = marchaArduino;
+        }
+    } else {
+        ultimaMarchaArduino = null;
+    }
+
+    // Cambiar POV
     if (teclado.obtenerCambioCamara()) {
         camara.cambiarVista();
     }
@@ -135,12 +177,12 @@ function animar() {
 
     let disparando = false;
 
-    // sync
+    // Sincronización del juego
     if (!partida.gameOver) {
 
         estado = fisica.actualizar(carro, controles, delta);
 
-        // disparo
+        // Disparo
         disparando = teclado.obtenerDisparo();
 
         arma.actualizar(delta, carro, disparando);
@@ -152,7 +194,7 @@ function animar() {
             arma.proyectiles
         );
 
-        // DAmage
+        // Daño
         if (resultado.dañoJugador > 0) {
             partida.recibirDaño(resultado.dañoJugador);
         }
@@ -165,14 +207,14 @@ function animar() {
             );
         }
 
-        // Gameover
+        // Game over
         if (partida.gameOver && !gameOverMostrado) {
             gameOverMostrado = true;
             menu.mostrarGameOver(partida.puntuacion);
         }
     }
 
-    // Actualizar camara
+    // Actualizar cámara
     camara.actualizar(carro, delta);
 
     // Actualizar HUD

@@ -23,30 +23,32 @@ This project is also a way to practice programming, problem-solving, and teamwor
 
 ## Game Features
 
-- 3D environment built with Three.js.
-- Car movement and basic physics.
-- Different camera views.
+- 3D environment built with Three.js.### Keyboard Controls
+- Vehicle movement and basic physics.
+- Multiple camera views.
 - Enemy cars and motorcycles.
 - Shooting system.
 - Health and speed indicators.
 - Pause menu and Game Over screen.
 - Keyboard controls.
-- Planned Arduino integration for physical controls.
+- Arduino-based physical driving controller.
+- Real-time communication between Arduino and the browser.
 
-## Controls
 
-| Key | Action |
-|---|---|
-| W / Arrow Up | Accelerate |
-| S / Arrow Down | Reverse |
-| A / Arrow Left | Turn left |
-| D / Arrow Right | Turn right |
-| Shift | Drift |
-| Space | Shoot |
-| 1 - 6 | Change gear |
-| C | Change camera view |
-| V | Look behind |
-| ESC | Pause / Resume |
+### Keyboard Controls
+
+| Key             | Action             |
+| --------------- | ------------------ |
+| W / Arrow Up    | Accelerate         |
+| S / Arrow Down  | Reverse            |
+| A / Arrow Left  | Turn left          |
+| D / Arrow Right | Turn right         |
+| Shift           | Drift              |
+| Space           | Shoot              |
+| 1 - 6           | Change gear        |
+| C               | Change camera view |
+| V               | Look behind        |
+| ESC             | Pause / Resume     |
 
 ## Technologies Used
 
@@ -56,6 +58,83 @@ This project is also a way to practice programming, problem-solving, and teamwor
 - **Arduino:** Planned for physical controls and electronic components.
 - **Python:** Planned as a connection between Arduino and JavaScript.
 
+### Arduino Controller
+
+The physical controller provides the following inputs:
+
+| Component                   | Arduino Pin | Function             |
+| --------------------------- | ----------- | -------------------- |
+| Gear Selector Potentiometer | A0          | Select gears 1–6     |
+| Brake Potentiometer         | A1          | Brake control        |
+| Accelerator Potentiometer   | A2          | Acceleration control |
+| Rotary Encoder CLK          | D2          | Steering input       |
+| Rotary Encoder DT           | D3          | Steering input       |
+
+The Arduino sends sensor readings through serial communication at 115200 baud.
+
+The browser receives and processes this information using the Web Serial API, allowing the physical controller to interact with the game in real time.
+
+## Hardware Components
+
+The physical controller was built using:
+
+- Arduino UNO compatible board.
+- 3x B10K potentiometers.
+- 1x incremental rotary encoder.
+- Breadboard.
+- Jumper wires.
+- USB connection.
+- Additional wiring for power and ground distribution.
+
+## Circuit Documentation
+
+The following images show the physical Arduino controller and its electronic components.
+
+### Arduino Hardware Setup
+
+![Arduino Hardware Setup](assets/arduino_1.jpeg)
+
+### Physical Circuit Assembly
+
+![Physical Circuit Assembly](assets/protoboard_1.jpeg)
+
+###  Everything
+![Physical Circuit ] (assets/todo.jpeg)
+
+## Screenshots
+The following screenshots showcase different features and views of the game.
+
+### Main Menu
+
+![Main Menu](assets/menu.png)
+
+### Game HUD and Score
+
+![Game HUD and Score](assets/score.png)
+
+### First-Person Camera View
+
+![First-Person Camera View](assets/fisrperson.png)
+
+### Rear Camera View
+
+![Rear Camera View](assets/backwards.png)
+
+### Enemy Vehicles
+
+![Enemy Vehicles](assets/enemies.png)
+
+### Arduino Serial Communication
+
+![Arduino Serial Communication](assets/arduinotest.png)
+
+
+## Video Demonstration
+
+This video was made for showing you how does it work.
+
+https://youtu.be/meGhc2nq9X8
+ 
 ## Team
 
 - Maicol Stive
