@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de Carros 3D - Control de Xbox</title>
+    <style>
+        body { margin: 0; overflow: hidden; background-color: #000; }
+        #info {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            color: white;
+            font-family: sans-serif;
+            background: rgba(0,0,0,0.8);
+            padding: 15px;
+            border-radius: 5px;
+            pointer-events: none;
+            min-width: 250px;
+        }
+        .status { font-weight: bold; }
+        .connected { color: #28a745; }
+        .disconnected { color: #dc3545; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+    <div id="info">
+        <h2> Carro - Joystick</h2>
+        <p>Estado Mando: <span id="mando-status" class="status disconnected">Desconectado</span></p>
+        <hr style="border-color: #444;">
+        <p id="telemetria">Velocidad: 0 km/h</p>
+        <p id="debug-volante">Volante: 0.00</p>
+        <p id="debug-pedales">Gatillos | RT: 0.00 | LT: 0.00</p>
+    </div>
+
+    <script>
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x1a1a2e); 
+        scene.fog = new THREE.Fog(0x1a1a2e, 20, 90);
+
+        const camera = new THREE.PerspectiveCamera(60, window.innerWidth / window.innerHeight, 0.1, 1000);
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setSize(window.innerWidth, window.innerHeight);
+        renderer.shadowMap.enabled = true;
+        document.body.appendChild(renderer.domElement);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+        const lightDir = new THREE.DirectionalLight(0xffaa66, 0.8);
+        lightDir.position.set(30, 50, 10);
+        lightDir.castShadow = true;
+        scene.add(lightDir);
+
+        const gridHelper = new THREE.GridHelper(500, 100, 0x4e4e50, 0x333333);
+        scene.add(gridHelper);
+
+        const floor = new THREE.Mesh(new THREE.PlaneGeometry(500, 500), new THREE.MeshStandardMaterial({ color: 0x111116 }));
+        floor.rotation.x = -Math.PI / 2;
+        floor.receiveShadow = true;
+        scene.add(floor);
+
+        const boxGeo = new THREE.BoxGeometry(4, 8, 4);
+        const boxMat = new THREE.MeshStandardMaterial({ color: 0x0f4c81 });
+        for(let i = 0; i < 30; i++) {
+            const pillar = new THREE.Mesh(boxGeo, boxMat);
+            pillar.position.set((Math.random() - 0.5) * 200, 4, (Math.random() - 0.5) * 200);
+            pillar.castShadow = true;
+            scene.add(pillar);
+        }
+
+        const carGroup = new THREE.Group();
+        const carBody = new THREE.Mesh(new THREE.BoxGeometry(2, 0.8, 4), new THREE.MeshStandardMaterial({ color: 0xe94560, roughness: 0.2 }));
+        carBody.castShadow = true;
+        carGroup.add(carBody);
+
+        const carCabin = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.6, 1.8), new THREE.MeshStandardMaterial({ color: 0x0f0f1a }));
+        carCabin.position.set(0, 0.7, -0.2);
+        carGroup.add(carCabin);
+        
+        carGroup.position.y = 0.5;
+        scene.add(carGroup);
+
+        let velocidad = 0;
+        let anguloGiro = 0;
+
+        const MAX_VELOCIDAD = 0.8;
+        const ACELERACION_BASE = 0.015;
+        const DECELE_FRENADO = 0.03;
+        const SENSIBILIDAD_GIRO = 0.04;
+
+        let mandoIndex = null;
+        const txtStatus = document.getElementById('mando-status');
+        const txtVolante = document.getElementById('debug-volante');
+        const txtPedales = document.getElementById('debug-pedales');
+
+        window.addEventListener("gamepadconnected", (e) => {
+            mandoIndex = e.gamepad.index;
+            txtStatus.innerText = "Conectado: " + e.gamepad.id;
+            txtStatus.className = "status connected";
+        });
+
+        window.addEventListener("gamepaddisconnected", (e) => {
+            if (mandoIndex === e.gamepad.index) {
+                mandoIndex = null;
+                txtStatus.innerText = "Desconectado (Presiona un botón)";
+                txtStatus.className = "status disconnected";
+            }
+        });
+
+        function animate() {
+            requestAnimationFrame(animate);
+
+            let volanteInput = 0;   
+            let aceleradorInput = 0; 
+            let frenoInput = 0;      
+
+            if (mandoIndex !== null) {
+                const gamepads = navigator.getGamepads();
+                const gp = gamepads[mandoIndex];
+
+                if (gp) {
+                    volanteInput = Math.abs(gp.axes[0]) > 0.1 ? gp.axes[0] : 0;
+                    aceleradorInput = gp.buttons[7].value; 
+                    frenoInput = gp.buttons[6].value;
+
+                    txtVolante.innerText = `Volante (Stick Izq): ${volanteInput.toFixed(2)}`;
+                    txtPedales.innerText = `Gatillos | RT (Acel): ${aceleradorInput.toFixed(2)} | LT (Freno): ${frenoInput.toFixed(2)}`;
+                }
+            }
+            
+            if (aceleradorInput > 0) {
+                velocidad += aceleradorInput * ACELERACION_BASE;
+                if (velocidad > MAX_VELOCIDAD) velocidad = MAX_VELOCIDAD;
+            } 
+            
+            if (frenoInput > 0) {
+                velocidad -= frenoInput * DECELE_FRENADO;
+                if (velocidad < -MAX_VELOCIDAD / 2) velocidad = -MAX_VELOCIDAD / 2;
+            }
+
+            if (aceleradorInput === 0 && frenoInput === 0) {
+                velocidad *= 0.96;
+                if (Math.abs(velocidad) < 0.005) velocidad = 0;
+            }
+
+            if (Math.abs(velocidad) > 0.01) {
+                const sentidoGiro = velocidad > 0 ? 1 : -1;
+                const factorVelocidad = Math.min(Math.abs(velocidad) * 2, 1); 
+                anguloGiro -= volanteInput * SENSIBILIDAD_GIRO * sentidoGiro * factorVelocidad;
+            }
+
+            carGroup.rotation.y = anguloGiro;
+            carGroup.translateZ(-velocidad);
+
+            const camX = carGroup.position.x + Math.sin(anguloGiro) * 9;
+            const camZ = carGroup.position.z + Math.cos(anguloGiro) * 9;
+            
+            camera.position.x += (camX - camera.position.x) * 0.1;
+            camera.position.z += (camZ - camera.position.z) * 0.1;
+            camera.position.y = carGroup.position.y + 3.5;
+            
+            camera.lookAt(carGroup.position);
+
+            document.getElementById('telemetria').innerText = `Velocidad: ${Math.round(Math.abs(velocidad) * 260)} km/h`;
+
+            renderer.render(scene, camera);
+        }
+
+        window.addEventListener('resize', () => {
+            camera.aspect = window.innerWidth / window.innerHeight;
+            camera.updateProjectionMatrix();
+            renderer.setSize(window.innerWidth, window.innerHeight);
+        });
+
+        animate();
+    </script>
+</body>
+</html>
