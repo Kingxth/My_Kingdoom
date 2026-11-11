@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruck-PAp3r-Zizorz</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="game-container">
+        <h1>Piedra, Papel o Tijera</h1>
+        
+        <div class="score-board">
+            <div class="score">
+                <span id="user-score">0</span>
+                <p> You </p>
+            </div>
+            <div class="score">
+                <span id="comp-score">0</span>
+                <p>PC</p>
+            </div>
+        </div>
+
+        <div class="display-choices">
+            <div class="choice-preview">
+                <p> Tu elijes : </p>
+                <div id="user-current-choice" class="emoji-display"> ? </div>
+            </div>
+            <div class="choice-preview">
+                <p>PC Elije :</p>
+                <div id="comp-current-choice" class="emoji-display"> ? </div>
+            </div>
+        </div>
+
+        <div class="result-message">
+            <p id="result-text"> Empieza !</p>
+        </div>
+
+        <div class="choices-container">
+            <button class="choice-btn" data-choice="piedra"> 🪨 </button>
+            <button class="choice-btn" data-choice="papel">  📄 </button>
+            <button class="choice-btn" data-choice="tijera"> ✂️</button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

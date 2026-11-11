@@ -1,0 +1,99 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #1a1a1a;
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+}
+
+.game-container {
+    text-align: center;
+    background-color: #262626;
+    padding: 30px;
+    border-radius: 15px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+    max-width: 500px;
+    width: 100%;
+}
+
+h1 {
+    margin-bottom: 20px;
+    font-size: 2rem;
+    color: #4ed9a6;
+}
+
+/* Marcador */
+.score-board {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 30px;
+    background-color: #333;
+    padding: 15px;
+    border-radius: 10px;
+}
+
+.score span {
+    font-size: 2.5rem;
+    font-weight: bold;
+    color: #ffcc00;
+}
+
+.display-choices {
+    display: flex;
+    justify-content: space-around;
+    margin-bottom: 25px;
+}
+
+.emoji-display {
+    font-size: 3rem;
+    margin-top: 10px;
+    background: #3a3a3a;
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 50%;
+}
+
+.result-message {
+    margin-bottom: 30px;
+    font-size: 1.2rem;
+    font-weight: 500;
+    min-height: 30px;
+}
+
+.choices-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.choice-btn {
+    font-size: 3rem;
+    background-color: #3a3a3a;
+    border: 3px solid transparent;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    cursor: pointer;
+    transition: all 0.2s ease-index;
+}
+
+.choice-btn:hover {
+    transform: scale(1.1);
+    background-color: #4a4a4a;
+    border-color: #4ed9a6;
+}
+
+.choice-btn:active {
+    transform: scale(0.95);
+}
