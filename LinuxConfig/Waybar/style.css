@@ -1,0 +1,92 @@
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 11px;
+    font-weight: 500;
+    min-height: 0;
+    border: none;
+    border-radius: 0;
+}
+
+window#waybar {
+    background: rgba(22, 22, 22, 0.97);
+    color: #d0d0d0;
+    border-bottom: 1px solid #333333;
+}
+
+tooltip {
+    background: #1b1b1b;
+    color: #eeeeee;
+    border: 1px solid #444444;
+    border-radius: 5px;
+}
+
+#workspaces {
+    padding: 0 8px;
+}
+
+#workspaces button {
+    color: #777777;
+    background: transparent;
+    padding: 0 8px;
+    margin: 5px 2px;
+    border-radius: 4px;
+    box-shadow: none;
+    text-shadow: none;
+}
+
+#workspaces button.active {
+    color: #171717;
+    background: #dddddd;
+}
+
+#workspaces button:hover {
+    color: #ffffff;
+    background: #383838;
+}
+
+#clock {
+    color: #eeeeee;
+    font-weight: 600;
+    padding: 0 12px;
+}
+
+#cpu,
+#memory,
+#disk,
+#custom-gpu,
+#custom-temperature,
+#network,
+#pulseaudio,
+#tray {
+    color: #bdbdbd;
+    padding: 0 9px;
+}
+
+
+#network.disconnected,
+#pulseaudio.muted {
+    color: #666666;
+}
+
+#tray > .passive {
+    -gtk-icon-effect: dim;
+}
+
+#tray > .needs-attention {
+    -gtk-icon-effect: highlight;
+}
+
+#custom-arch {
+    color: #eeeeee;
+    font-size: 16px;
+    padding: 0 10px;
+}
+
+#cpu,
+#memory,
+#disk,
+#custom-gpu {
+    color: #bdbdbd;
+    padding: 0 8px;
+}
+
